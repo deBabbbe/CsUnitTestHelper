@@ -1,3 +1,6 @@
+// Copyright (c) 2022 deBabbbe
+// Licensed under the MIT License. See LICENSE in the project root.
+
 using System.Diagnostics;
 using TestHelper;
 using NUnit.Framework;
@@ -14,7 +17,10 @@ public class HelperTests
         var result = Helper.GenerateRandomInt();
 
         var toCompare = Helper.GenerateRandomInt();
-        if (toCompare == result) toCompare = Helper.GenerateRandomInt();
+        if (toCompare == result)
+        {
+            toCompare = Helper.GenerateRandomInt();
+        }
 
         Assert.That(result.IsInBetween(1, 10), Is.True);
         CollectionAssert.AreNotEqual(new[] { toCompare }, new[] { result });
@@ -93,7 +99,12 @@ public class HelperTests
     public void GenerateRandomListTest_MultipleEntriesWithDifferentValues()
     {
         var count = 0;
-        string GetAlphabet() => ((char)('A' + count++)).ToString();
+        string GetAlphabet()
+        {
+            var letter = (char)('A' + count);
+            count++;
+            return letter.ToString();
+        }
         var expected = new List<string> { "A", "B", "C", "D", "E" };
 
         var result = Helper.GenerateRandomList(GetAlphabet, 5);
@@ -200,5 +211,7 @@ public class HelperTests
         public int MyProperty { get; set; }
     }
 
-    private class MyAttribute : Attribute { }
+    private class MyAttribute : Attribute
+    {
+    }
 }
