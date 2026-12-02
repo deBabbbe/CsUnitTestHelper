@@ -5,10 +5,7 @@ namespace TestHelper;
 
 public static class Helper
 {
-    public static int GenerateRandomInt() =>
-        GenerateRandomInt(1, 10);
-
-    public static int GenerateRandomInt(int min, int max) =>
+    public static int GenerateRandomInt(int min = 1, int max = 10) =>
         RandomNumberGenerator.GetInt32(min, max + 1);
 
     public static string GenerateRandomString() =>
