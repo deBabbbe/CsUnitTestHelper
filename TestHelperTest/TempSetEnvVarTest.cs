@@ -1,4 +1,3 @@
-
 using ClassExtensions;
 using TestHelper;
 

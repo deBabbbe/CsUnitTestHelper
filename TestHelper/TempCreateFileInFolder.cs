@@ -1,4 +1,3 @@
-
 namespace TestHelper;
 
 public class TempCreateFileInFolder : IDisposable

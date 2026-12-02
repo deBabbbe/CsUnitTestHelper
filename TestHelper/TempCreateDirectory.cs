@@ -1,4 +1,3 @@
-
 using ClassExtensions;
 
 namespace TestHelper;

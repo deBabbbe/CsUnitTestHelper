@@ -1,4 +1,3 @@
-
 using System.Configuration;
 using TestHelper;
 using NUnit.Framework;

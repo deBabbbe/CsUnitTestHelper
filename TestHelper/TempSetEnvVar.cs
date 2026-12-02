@@ -1,4 +1,3 @@
-
 namespace TestHelper;
 
 public class TempSetEnvVar : IDisposable

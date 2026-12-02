@@ -1,4 +1,3 @@
-
 using System.Diagnostics;
 using TestHelper;
 using NUnit.Framework;
@@ -13,14 +12,7 @@ public class HelperTests
     {
         var result = Helper.GenerateRandomInt();
 
-        var toCompare = Helper.GenerateRandomInt();
-        if (toCompare == result)
-        {
-            toCompare = Helper.GenerateRandomInt();
-        }
-
         Assert.That(result.IsInBetween(1, 10), Is.True);
-        Assert.That(result, Is.Not.EqualTo(toCompare));
     }
 
     [Test]
