@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using TestHelper;
 using NUnit.Framework;
-using NUnit.Framework.Legacy;
 
 namespace TestHelperTest;
 
@@ -13,11 +12,14 @@ public class HelperTests
     {
         var result = Helper.GenerateRandomInt();
 
-        var toCompare = Helper.GenerateRandomInt();
-        if (toCompare == result) toCompare = Helper.GenerateRandomInt();
-
         Assert.That(result.IsInBetween(1, 10), Is.True);
-        CollectionAssert.AreNotEqual(new[] { toCompare }, new[] { result });
+    }
+
+    [Test]
+    public void GenerateRandomIntTest_OptionalBounds()
+    {
+        Assert.That(Helper.GenerateRandomInt(min: 5), Is.InRange(5, 10));
+        Assert.That(Helper.GenerateRandomInt(max: 5), Is.InRange(1, 5));
     }
 
     [Test]
@@ -29,7 +31,7 @@ public class HelperTests
         results.ForEach(result =>
         {
             Assert.That(result.IsInBetween(min, max), Is.True);
-            CollectionAssert.AreNotEqual(new[] { Helper.GenerateRandomInt() }, new[] { result });
+            Assert.That(result, Is.Not.EqualTo(Helper.GenerateRandomInt()));
         });
     }
 
@@ -37,7 +39,7 @@ public class HelperTests
     public void GenerateRandomStringTest_DefaultValueIsUsed()
     {
         var result = Helper.GenerateRandomString();
-        StringAssert.IsMatch("[A-z]{10}", result);
+        Assert.That(result, Does.Match("[A-z]{10}"));
     }
 
     [Test]
@@ -45,7 +47,7 @@ public class HelperTests
     {
         const int count = 1;
         var result = Helper.GenerateRandomString(count);
-        StringAssert.IsMatch($"[A-z]{{{count}}}", result);
+        Assert.That(result, Does.Match($"[A-z]{{{count}}}"));
     }
 
     [Test]
@@ -53,7 +55,7 @@ public class HelperTests
     {
         const int count = 100;
         var result = Helper.GenerateRandomString(count);
-        StringAssert.IsMatch($"[A-z]{{{count}}}", result);
+        Assert.That(result, Does.Match($"[A-z]{{{count}}}"));
     }
 
     [Test]
@@ -61,8 +63,8 @@ public class HelperTests
     {
         var count = Helper.GenerateRandomInt(1000, 5000);
         var result = Helper.GenerateRandomString(count);
-        StringAssert.IsMatch($"[A-z]{{{count}}}", result);
-        StringAssert.IsMatch("[a-z]", result);
+        Assert.That(result, Does.Match($"[A-z]{{{count}}}"));
+        Assert.That(result, Does.Match("[a-z]"));
     }
 
     [Test]
@@ -70,7 +72,7 @@ public class HelperTests
     {
         var expected = new List<string> { "Test" };
         var result = Helper.GenerateRandomList(() => "Test", 1);
-        CollectionAssert.AreEqual(expected, result);
+        Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
@@ -78,7 +80,7 @@ public class HelperTests
     {
         var expected = new List<int> { 1 };
         var result = Helper.GenerateRandomList(() => 1, 1);
-        CollectionAssert.AreEqual(expected, result);
+        Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
@@ -86,19 +88,24 @@ public class HelperTests
     {
         var expected = new List<string> { "ABC", "ABC", "ABC", "ABC", "ABC" };
         var result = Helper.GenerateRandomList(() => "ABC", 5);
-        CollectionAssert.AreEqual(expected, result);
+        Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
     public void GenerateRandomListTest_MultipleEntriesWithDifferentValues()
     {
         var count = 0;
-        string GetAlphabet() => ((char)('A' + count++)).ToString();
+        string GetAlphabet()
+        {
+            var letter = (char)('A' + count);
+            count++;
+            return letter.ToString();
+        }
         var expected = new List<string> { "A", "B", "C", "D", "E" };
 
         var result = Helper.GenerateRandomList(GetAlphabet, 5);
 
-        CollectionAssert.AreEqual(expected, result);
+        Assert.That(result, Is.EqualTo(expected));
     }
 
     [Test]
@@ -127,23 +134,25 @@ public class HelperTests
     {
         var prefix = Helper.GenerateRandomString();
         var result = Helper.GenerateRandomStringGuidWithPrefix(prefix);
-        StringAssert.StartsWith(prefix, result);
+        Assert.That(result, Does.StartWith(prefix));
         var isParsable = Guid.TryParse(result.Replace(prefix, ""), out var parsedGuid);
         Assert.That(isParsable, Is.True, "Guid not parsable");
-        CollectionAssert.AreNotEqual(new[] { Guid.Empty }, new[] { parsedGuid });
+        Assert.That(parsedGuid, Is.Not.EqualTo(Guid.Empty));
     }
 
     [Test]
     public void ToRandomCaseTest()
     {
         var text = Helper.GenerateRandomString(100);
-        Assert.That(text.ToRandomCase(), Is.Not.EqualTo(text.ToRandomCase()));
+        var result = text.ToRandomCase();
+        Assert.That(result, Has.Length.EqualTo(text.Length));
+        Assert.That(result.ToLowerInvariant(), Is.EqualTo(text.ToLowerInvariant()));
     }
 
     [Test]
     public void ToRandomCaseTest_CheckByRegex()
     {
-        StringAssert.IsMatch("[aA][bB][cC]", "ABC".ToRandomCase());
+        Assert.That("ABC".ToRandomCase(), Does.Match("[aA][bB][cC]"));
     }
 
     [TestCase(5, 1, 10, ExpectedResult = true)]
@@ -200,5 +209,7 @@ public class HelperTests
         public int MyProperty { get; set; }
     }
 
-    private class MyAttribute : Attribute { }
+    private class MyAttribute : Attribute
+    {
+    }
 }

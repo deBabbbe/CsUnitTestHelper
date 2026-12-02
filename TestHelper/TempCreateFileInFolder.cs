@@ -6,7 +6,14 @@ public class TempCreateFileInFolder : IDisposable
 
     public TempCreateFileInFolder(string path, string content)
     {
-        _toDispose.Add(new TempCreateDirectory(Path.GetDirectoryName(path)));
+        ArgumentNullException.ThrowIfNull(path);
+        var directoryPath = Path.GetDirectoryName(path);
+        if (string.IsNullOrEmpty(directoryPath))
+        {
+            throw new ArgumentException("Path must include a directory.", nameof(path));
+        }
+
+        _toDispose.Add(new TempCreateDirectory(directoryPath));
         _toDispose.Add(new TempCreateFile(path, content));
     }
 

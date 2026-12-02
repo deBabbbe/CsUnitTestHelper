@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+using System.Globalization;
+using System.Security.Cryptography;
 
 namespace TestHelper;
 
@@ -7,7 +8,10 @@ public static class Helper
     public static int GenerateRandomInt(int min = 1, int max = 10) =>
         RandomNumberGenerator.GetInt32(min, max + 1);
 
-    public static string GenerateRandomString(int numberOfCharacters = 10) =>
+    public static string GenerateRandomString() =>
+        GenerateRandomString(10);
+
+    public static string GenerateRandomString(int numberOfCharacters) =>
         string.Join("", Enumerable.Range(0, numberOfCharacters)
             .Select(_ => (char)RandomNumberGenerator.GetInt32('A', 'z')));
 
@@ -47,8 +51,8 @@ public static class Helper
 
     private static string ConvertCharToRandomCase(char charText) =>
         GenerateRandomBool() ?
-            charText.ToString().ToUpper() :
-            charText.ToString().ToLower();
+            charText.ToString().ToUpper(CultureInfo.InvariantCulture) :
+            charText.ToString().ToLower(CultureInfo.InvariantCulture);
 
     private static bool IsValueSmallerMaxValue(int value, int max) =>
         LogOnCondition(value > max, $"{max} is smaller than {value}");

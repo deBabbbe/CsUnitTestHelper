@@ -1,4 +1,3 @@
-
 using ClassExtensions;
 using NUnit.Framework.Legacy;
 using TestHelper;
@@ -34,6 +33,8 @@ public class TempCreateFileInFolderTests
     [Test]
     public void TempCreateFileInFolderTests_PassedPathCannotBeExtracted()
     {
-        Assert.Throws<ArgumentException>(() => new TempCreateFileInFolder(Guid.NewGuid().ToString(), "irrelevant"));
+        var exception = Assert.Throws<ArgumentException>(
+            () => new TempCreateFileInFolder(Guid.NewGuid().ToString(), "irrelevant"));
+        Assert.That(exception!.Message, Does.Contain("must include a directory"));
     }
 }

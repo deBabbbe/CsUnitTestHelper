@@ -1,4 +1,3 @@
-
 using ClassExtensions;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;

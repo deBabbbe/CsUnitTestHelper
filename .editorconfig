@@ -1,0 +1,9 @@
+root = true
+
+[*.cs]
+charset = utf-8
+insert_final_newline = true
+
+# Codacy/Sonar noise in tests — magic numbers in TestCase data are intentional
+[TestHelperTest/**.cs]
+# no sonar key in editorconfig for Codacy; skip
